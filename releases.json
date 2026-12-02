@@ -173,5 +173,12 @@
   "name": "nixos-26.05.15439.9aa1957a9779",
   "narHash": "sha256-n1a5xx+EsopmJXtW7iCKm/ZdWxndx4FJT8ZFpGbvkXo=",
   "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9"
+ },
+ "26.11": {
+  "build": 743,
+  "date": "2026-12-01",
+  "name": "nixos-26.11.743.3fa8acbc070d",
+  "narHash": "sha256-ktTR7WJl5cgkvMsqlU7QSa49E9jg8R6MwjbjVrbWNc4=",
+  "rev": "3fa8acbc070dd90e4fca0ddf94ed5d7a891c889b"
  }
 }

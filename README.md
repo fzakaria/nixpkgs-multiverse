@@ -36,6 +36,7 @@ Questions, ideas, and "does it handle X?" are welcome in the
 
 - **326,799 package versions** across **32,938 attributes**, from **1,589 revisions**
 - 2012-07-05 → 2026-11-29, newest [`e713fda5ec9f`](https://github.com/NixOS/nixpkgs/commit/e713fda5ec9fad59317d86214b1ee646a11896ea) · [`nixos-27.05pre1132319`](https://releases.nixos.org/?prefix=nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/)
+
 <!-- END index-status -->
 
 ## Quickstart
