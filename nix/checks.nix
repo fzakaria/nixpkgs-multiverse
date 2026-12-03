@@ -11,6 +11,33 @@ let
     pkgs.runCommand name {
       summary = builtins.toJSON (import file { inherit system; });
     } ''echo "$summary" > $out'';
+
+  # The oldest release the overlay's fetcher is checked against.
+  oldestRelease = "25.05";
+
+  # One reference-scan collision, fetched by nix/fetch-artifact.nix out of the
+  # given package set. `probe` is the content of a file that sits in the
+  # fetch's input closure, and `hash` is the NAR hash of the file that names it.
+  dataRefs =
+    {
+      pkgs,
+      probe,
+      hash,
+    }:
+    let
+      dep = builtins.toFile "refscan-dep" probe;
+      # The reference rides the string context, which is what puts `dep` into
+      # the fetch's input closure for the scanner to find.
+      depHash = builtins.substring 0 32 (baseNameOf dep);
+      collide = builtins.toFile "refscan-collide.json" ''{"refscan-dep":{"1":["${depHash}"]}}'';
+      artifact = import ./fetch-artifact.nix { inherit pkgs; } {
+        url = "file://${collide}";
+        inherit hash;
+      };
+    in
+    assert artifact.__structuredAttrs;
+    assert artifact.unsafeDiscardReferences.out;
+    artifact;
 in
 {
   index = evalTest "test-index" ../tests/index.nix;
@@ -40,21 +67,24 @@ in
   # assertions carry the check, because a fixed-output path is decided by name
   # and hash alone: once built, a dropped discard would not rebuild. Regenerate
   # the hash with `nix hash path` if the probe strings change.
-  data-refs =
-    let
-      dep = builtins.toFile "refscan-dep" "multiverse reference-scan probe\n";
-      # The reference rides the string context, which is what puts `dep` into
-      # the fetch's input closure for the scanner to find.
-      depHash = builtins.substring 0 32 (baseNameOf dep);
-      collide = builtins.toFile "refscan-collide.json" ''{"refscan-dep":{"1":["${depHash}"]}}'';
-      artifact = import ./fetch-artifact.nix { inherit pkgs; } {
-        url = "file://${collide}";
-        hash = "sha256-d6l6GfTP+VS5xZN39E4duj3ZwktbCI+eY/WnbOXYo04=";
-      };
-    in
-    assert artifact.__structuredAttrs;
-    assert artifact.unsafeDiscardReferences.out;
-    artifact;
+  data-refs = dataRefs {
+    inherit pkgs;
+    probe = "multiverse reference-scan probe\n";
+    hash = "sha256-d6l6GfTP+VS5xZN39E4duj3ZwktbCI+eY/WnbOXYo04=";
+  };
+
+  # The same collision on the oldest release the overlay is held to. The
+  # overlay lands on whatever nixpkgs its consumer brings, and fetchurl's
+  # arguments and builder differ from release to release, so the fetcher
+  # evaluating and discarding references on the bootstrap release says nothing
+  # about an older one. The probe string differs from data-refs' on purpose: a
+  # shared string would be a shared fixed-output path, and whichever check
+  # built first would satisfy the other without running its builder.
+  data-refs-oldest = dataRefs {
+    pkgs = (import ../multiverse.nix { inherit system; }).at oldestRelease;
+    probe = "multiverse reference-scan probe, oldest release\n";
+    hash = "sha256-Fu25BBFMZNYtnexskjfWZqiRq05Q4xVWZ6p1vOBSYts=";
+  };
 
   # Every in-repository markdown link, against the headings that actually exist.
   # Both renderers — GitHub and tools/render-docs.py — derive anchors from

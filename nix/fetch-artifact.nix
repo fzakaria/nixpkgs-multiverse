@@ -8,13 +8,17 @@
 # artifacts are lists of — and a fixed-output derivation may not have references
 # at all. __structuredAttrs is explicit because fetchurl sets it only from 26.05
 # on, and the discard is ignored without it.
+#
+# overrideAttrs rather than fetchurl's own `derivationArgs`: that argument
+# exists only from 25.11 on, and the overlay is applied to whatever nixpkgs its
+# consumer brings. overrideAttrs is the one spelling every release accepts.
 { pkgs }:
 { url, hash }:
-pkgs.fetchurl {
+(pkgs.fetchurl {
   inherit url hash;
   recursiveHash = true;
-  derivationArgs = {
+}).overrideAttrs
+  (_: {
     __structuredAttrs = true;
     unsafeDiscardReferences.out = true;
-  };
-}
+  })
