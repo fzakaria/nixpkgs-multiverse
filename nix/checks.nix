@@ -26,6 +26,13 @@ in
   mirrors = evalTest "test-mirrors" ../tests/mirrors.nix;
   compose = (import ../tests/compose.nix { inherit system; }).env;
 
+  # That `mvs` compiles, links and passes its unit tests against the release
+  # nix/pkgs.nix bootstraps from. That release is the newest row of
+  # releases.json, which the hourly update job extends, so the toolchain under
+  # `mvs` changes without any commit touching mvs/ or nix/mvs.nix. `nix flake
+  # check` only evaluates `packages`; listing the package here is what builds it.
+  mvs = pkgs.mvs;
+
   # That a fetched artifact survives Nix' reference scan. Real data never
   # collides against the release pin every other check builds on — which is how
   # the overlay shipped broken — so the collision is constructed: a file holding

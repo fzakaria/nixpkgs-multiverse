@@ -38,6 +38,14 @@ let
     };
     cargoLock.lockFile = ../mvs/Cargo.lock;
 
+    # Keep the SQLite that rusqlite's `bundled` feature compiles in. From
+    # nixpkgs 26.11 on, cargoSetupHook exports LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+    # for every Rust build, which makes libsqlite3-sys ignore `bundled` and emit
+    # `-lsqlite3` for a library this derivation does not supply. mvs/Cargo.toml
+    # explains why the SQLite version is pinned to the binary. Older releases
+    # ignore the attribute.
+    dontCargoUseSystemLibs = true;
+
     # The unit tests run here. The differential test against
     # builtins.compareVersions cannot: it needs a `nix` to ask, and there is
     # none inside the sandbox, so it skips and CI runs it.
