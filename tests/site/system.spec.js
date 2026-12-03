@@ -129,13 +129,17 @@ test("switching to any system changes the store paths", async ({ page }) => {
   const seen = new Map();
   for (const system of systems) {
     await pick(page, system);
-    await expect
-      .poll(() => storePathsOf(page).then((p) => p.length), {
-        message: `${system} shows store paths`,
-      })
-      .toBeGreaterThan(0);
+
+    // The caption is what says whose paths are on screen, and the page shows
+    // it only together with the picked system's data. Waiting on it, then
+    // reading the paths once, is what keeps the read from landing on the
+    // previous system's paths or on the empty page between the two.
+    await expect(
+      page.locator(".capt", { hasText: `the ${system} build` }).first(),
+    ).toBeVisible();
 
     const paths = await storePathsOf(page);
+    expect(paths.length, `${system} shows store paths`).toBeGreaterThan(0);
     for (const [other, otherPaths] of seen) {
       expect(
         paths.join("\n"),
@@ -143,11 +147,74 @@ test("switching to any system changes the store paths", async ({ page }) => {
       ).not.toBe(otherPaths.join("\n"));
     }
     seen.set(system, paths);
-
-    await expect(
-      page.locator(".capt", { hasText: `the ${system} build` }).first(),
-    ).toBeVisible();
   }
+});
+
+test("a picked system's caption never sits over another system's paths", async ({
+  page,
+}) => {
+  // Tests that the page shows no store path at all between a system being
+  // picked and that system's data arriving. A page that keeps the previous
+  // system's paths on screen for even one frame labels them as the picked
+  // system's build, because the caption follows the picker at once.
+  //
+  // The alternate system's shard is held back, so the page stays in that
+  // in-between state for as long as the test looks, and a MutationObserver
+  // counts every DOM state in which a caption names the alternate system. With
+  // the shard held there is no data such a caption could truthfully describe,
+  // so the count has to stay at zero.
+  const [, alt] = await publishedSystems(page);
+  test.skip(!alt, "only one system is published");
+
+  let releaseShard;
+  const shardHeld = new Promise((resolve) => (releaseShard = resolve));
+  await page.route(`**/meta-${alt}/**`, async (route) => {
+    await shardHeld;
+    return route.continue();
+  });
+
+  await page.goto(`/?pkg=${ATTR}`);
+  await expect(page.locator(".row.cols-ver").first()).toBeVisible();
+
+  // Every version open, so the default system's paths are on screen and there
+  // is something for a stale frame to show.
+  await page.locator("button.bulk").click();
+  await expect
+    .poll(() => storePathsOf(page).then((p) => p.length), {
+      message: "the default system shows store paths",
+    })
+    .toBeGreaterThan(0);
+
+  const altCaption = `the ${alt} build`;
+  await page.evaluate((needle) => {
+    window.mislabelledStates = 0;
+    new MutationObserver(() => {
+      const captions = [...document.querySelectorAll(".capt")];
+      if (captions.some((c) => c.textContent.includes(needle))) {
+        window.mislabelledStates += 1;
+      }
+    }).observe(document.body, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
+  }, altCaption);
+
+  // Picked, and settled into waiting for the held shard.
+  await pick(page, alt);
+  await expect
+    .poll(() => storePathsOf(page).then((p) => p.length), {
+      message: "no store path is shown while the picked system loads",
+    })
+    .toBe(0);
+  expect(await page.evaluate(() => window.mislabelledStates)).toBe(0);
+
+  // Released, the caption arrives together with the paths it describes.
+  releaseShard();
+  await expect(
+    page.locator(".capt", { hasText: altCaption }).first(),
+  ).toBeVisible();
+  expect((await storePathsOf(page)).length).toBeGreaterThan(0);
 });
 
 test("no caption on the page names a system other than the picked one", async ({

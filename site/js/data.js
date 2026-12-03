@@ -61,27 +61,45 @@ function loadShard(dir, attr) {
   return shardCache.get(path);
 }
 
-// One attribute's slice of a sharded file, refetched when the attribute
-// changes.
+// One shard, read through `select`, and null until the shard for this exact
+// directory and attribute has arrived.
+//
+// The answer is stored together with the directory and attribute it was loaded
+// for, and handed out only while both still match. Clearing it in the effect
+// alone is one frame late: an effect runs after the render that changed `dir`
+// has reached the DOM, so that render would pair the new directory with the
+// previous directory's data. On the package page that is one system's store
+// paths under a caption naming another.
 //
 // A failed fetch lands as the SHARD_ERROR sentinel rather than as {}. It used
 // to be {}, which the timeline renders as nothing at all — indistinguishable
 // from a package with no history, and the reason the graph looked like it
 // "sometimes" did not appear.
-export function useShard(dir, attr) {
-  const [data, setData] = useState(null);
+function useLoadedShard(dir, attr, select) {
+  const [loaded, setLoaded] = useState(null);
   useEffect(() => {
     let live = true;
-    setData(null);
+    setLoaded(null);
     if (!dir) return;
+
+    const settle = (data) => live && setLoaded({ dir, attr, data });
     loadShard(dir, attr)
-      .then((d) => live && setData(d.attrs[attr] ?? {}))
-      .catch(() => live && setData(SHARD_ERROR));
+      .then((d) => settle(select(d)))
+      .catch(() => settle(SHARD_ERROR));
     return () => {
       live = false;
     };
   }, [dir, attr]);
-  return data;
+
+  const isCurrent = loaded && loaded.dir === dir && loaded.attr === attr;
+  if (!isCurrent) return null;
+  return loaded.data;
+}
+
+// One attribute's slice of a sharded file, refetched when the attribute
+// changes.
+export function useShard(dir, attr) {
+  return useLoadedShard(dir, attr, (shard) => shard.attrs[attr] ?? {});
 }
 
 // One fetch per package page each. The timeline and every version row read
@@ -101,19 +119,7 @@ export const useVersions = (attr) => useShard(Shard.VERSIONS, attr);
  * request goes out.
  */
 export function useWholeShard(dir, attr) {
-  const [data, setData] = useState(null);
-  useEffect(() => {
-    let live = true;
-    setData(null);
-    if (!dir) return;
-    loadShard(dir, attr)
-      .then((d) => live && setData(d))
-      .catch(() => live && setData(SHARD_ERROR));
-    return () => {
-      live = false;
-    };
-  }, [dir, attr]);
-  return data;
+  return useLoadedShard(dir, attr, (shard) => shard);
 }
 
 /**
