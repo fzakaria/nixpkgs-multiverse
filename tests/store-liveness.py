@@ -13,6 +13,7 @@ docs/store-paths.md, "Absence is not death".
 Four seed digests, one per case the consolidation has to tell apart, over
 three small files: no crawl and no network.
 """
+
 import gzip
 import json
 import os

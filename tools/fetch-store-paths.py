@@ -30,6 +30,7 @@ newest revision is routinely a few minutes ahead of its own store-paths.xz.
 Such an offset is reported and skipped; the next run picks it up, and the join
 resolves nothing for it meanwhile rather than guessing.
 """
+
 import argparse
 import bz2
 import json

@@ -23,6 +23,7 @@ sample walks until it has classified --count of them.
   tools/verify-outpath-arch.py --artifact .../tip-outpaths-aarch64-darwin.json \\
       --expect aarch64-darwin
 """
+
 import argparse
 import concurrent.futures as cf
 import json

@@ -28,6 +28,7 @@ narinfos, a quarter of an hour against the hourly job's 90-minute budget.
 on disk against the ceiling would make a graph that grew past it stop crawling
 altogether, which is a stall rather than a budget.
 """
+
 import argparse
 import gzip
 import http.client

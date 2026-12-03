@@ -7,6 +7,7 @@ shards shard-by-attr.py writes cover everything after a package is chosen.
 
     attr-names.py <versions.json> <dest.json>
 """
+
 import json
 import sys
 

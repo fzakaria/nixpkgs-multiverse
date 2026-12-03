@@ -240,11 +240,15 @@ export function Universe({ revisions, navigate }) {
         onClick=${onClick}
         style=${hover ? "cursor:pointer" : ""}
       ></canvas>
-      ${hover &&
-      html`<${Tooltip} x=${hover.x} width=${width}>
-        <b>${hover.attr}</b> ${hover.ver}
-        <div class="k">${fmtBytes(hover.ns)} · ${hover.from} → ${hover.to}</div>
-      <//>`}
+      ${
+        hover &&
+        html`<${Tooltip} x=${hover.x} width=${width}>
+          <b>${hover.attr}</b> ${hover.ver}
+          <div class="k">
+            ${fmtBytes(hover.ns)} · ${hover.from} → ${hover.to}
+          </div>
+        <//>`
+      }
       <div class="unislider">
         <input
           type="range"

@@ -15,6 +15,7 @@ whole point — recomputing them costs 52 seconds a file against 3.
     merge-nested-eval.py --base <full.json> --nested <nested.json> --out <file>
                          [--base-errors <f> --nested-errors <f> --out-errors <f>]
 """
+
 import argparse
 import json
 

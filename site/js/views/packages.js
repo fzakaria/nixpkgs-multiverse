@@ -174,13 +174,15 @@ export function Packages({ route, navigate, revisions }) {
       onInput=${(e) =>
         navigate({ q: e.currentTarget.value, pkg: "", ver: "" }, Nav.REPLACE)}
     />
-    ${route.pkg
-      ? html`<${PackageDetail}
-          attr=${route.pkg}
-          route=${route}
-          revisions=${revisions}
-          navigate=${navigate}
-        />`
-      : html`<${SearchResults} q=${route.q} navigate=${navigate} />`}
+    ${
+      route.pkg
+        ? html`<${PackageDetail}
+            attr=${route.pkg}
+            route=${route}
+            revisions=${revisions}
+            navigate=${navigate}
+          />`
+        : html`<${SearchResults} q=${route.q} navigate=${navigate} />`
+    }
   `;
 }

@@ -19,6 +19,7 @@ basename is reconstructible from `name`. The handful of derivations that do not
 follow that (sagetex has no `out` output at all) store the whole
 `<digest>-<basename>` instead; a value longer than a digest is that case.
 """
+
 import argparse
 import json
 import os

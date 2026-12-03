@@ -14,6 +14,7 @@ Outputs:
            uncompressed and stripped to what the fast evaluation path needs,
            because Nix can read JSON but not gunzip it.
 """
+
 import argparse
 import gzip
 import json

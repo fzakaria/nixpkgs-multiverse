@@ -26,6 +26,7 @@ A digest neither the graph nor the fallback answers for gets no entry at all.
 info-indexed has one field to say either in, so the first is said by saying
 nothing. See docs/store-paths.md, "Absence is not death".
 """
+
 import argparse
 import glob
 import gzip

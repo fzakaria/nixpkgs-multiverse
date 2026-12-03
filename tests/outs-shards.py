@@ -12,6 +12,7 @@ dropping those is a fetch that finds a key and learns nothing from it. And
 outs-indexed.json.gz sits in the same directory under the same prefix, so
 sharding it as if it were a system is a live mistake.
 """
+
 import json
 import os
 import subprocess

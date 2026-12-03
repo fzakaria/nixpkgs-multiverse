@@ -75,9 +75,11 @@ function App() {
 
   return html`
     <p class="muted" id="stats">
-      ${error
-        ? `Failed to load index data: ${error}`
-        : (summary ?? "Loading index…")}
+      ${
+        error
+          ? `Failed to load index data: ${error}`
+          : (summary ?? "Loading index…")
+      }
     </p>
 
     <nav>
@@ -100,33 +102,39 @@ function App() {
     </section>
 
     <section hidden=${route.view !== "revisions"}>
-      ${showRevisions &&
-      revisions.length > 0 &&
-      html`<${Revisions}
-        route=${route}
-        revisions=${revisions}
-        stats=${stats}
-        navigate=${navigate}
-      />`}
+      ${
+        showRevisions &&
+        revisions.length > 0 &&
+        html`<${Revisions}
+          route=${route}
+          revisions=${revisions}
+          stats=${stats}
+          navigate=${navigate}
+        />`
+      }
     </section>
 
     <section hidden=${route.view !== "stats"}>
-      ${showStats &&
-      html`<${Stats}
-        stats=${stats}
-        revisions=${revisions}
-        navigate=${navigate}
-      />`}
+      ${
+        showStats &&
+        html`<${Stats}
+          stats=${stats}
+          revisions=${revisions}
+          navigate=${navigate}
+        />`
+      }
     </section>
 
     <section hidden=${route.view !== "releases"}>
-      ${showReleases &&
-      revisions.length > 0 &&
-      html`<${Releases}
-        route=${route}
-        revisions=${revisions}
-        navigate=${navigate}
-      />`}
+      ${
+        showReleases &&
+        revisions.length > 0 &&
+        html`<${Releases}
+          route=${route}
+          revisions=${revisions}
+          navigate=${navigate}
+        />`
+      }
     </section>
   `;
 }

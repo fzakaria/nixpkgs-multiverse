@@ -26,6 +26,7 @@ after it, each given only the evaluations and listings an hourly runner would
 have on disk. The two must write the same rows. Listing membership is the only
 proof used, so nothing touches the network.
 """
+
 import json
 import os
 import pickle

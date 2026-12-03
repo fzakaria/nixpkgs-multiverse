@@ -53,9 +53,11 @@ function Runs({ runs, revisions, navigate }) {
   if (!runs) return null;
   return html`
     <div class="capt">
-      ${runs.length === 1
-        ? "when this was the version nixpkgs shipped"
-        : `${runs.length} separate stretches — it left nixpkgs and came back`}
+      ${
+        runs.length === 1
+          ? "when this was the version nixpkgs shipped"
+          : `${runs.length} separate stretches — it left nixpkgs and came back`
+      }
     </div>
     <div class="runs">
       ${runs.map(([s, e]) => {
@@ -67,15 +69,17 @@ function Runs({ runs, revisions, navigate }) {
             to=${{ view: "revisions", rev: a.rev.slice(0, REV_ABBREV) }}
             navigate=${navigate}
             >${a.date}<//
-          >${s === e
-            ? html`<span class="muted"> · one revision</span>`
-            : html`<span class="muted"> → </span>
-                <${Link}
-                  to=${{ view: "revisions", rev: b.rev.slice(0, REV_ABBREV) }}
-                  navigate=${navigate}
-                  >${b.date}<//
-                >
-                <span class="muted"> · ${e - s + 1} revisions</span>`}
+          >${
+            s === e
+              ? html`<span class="muted"> · one revision</span>`
+              : html`<span class="muted"> → </span>
+                  <${Link}
+                    to=${{ view: "revisions", rev: b.rev.slice(0, REV_ABBREV) }}
+                    navigate=${navigate}
+                    >${b.date}<//
+                  >
+                  <span class="muted"> · ${e - s + 1} revisions</span>`
+          }
         </div>`;
       })}
     </div>
@@ -122,85 +126,99 @@ function VersionRow({
           text=${`nix run '${FLAKE}#versions.${attr}."${v}"'`}
           caption="run this version"
         />
-        ${entry &&
-        html`
-          <${Cmd}
-            text=${`nix-store --realise ${storePathOf(attr, v, entry)}`}
-            caption=${`materialize with zero evaluation — the ${system} build, substituted straight from cache.nixos.org`}
-          />
-          <${CacheBadge} entry=${entry} />
-        `}
+        ${
+          entry &&
+          html`
+            <${Cmd}
+              text=${`nix-store --realise ${storePathOf(attr, v, entry)}`}
+              caption=${`materialize with zero evaluation — the ${system} build, substituted straight from cache.nixos.org`}
+            />
+            <${CacheBadge} entry=${entry} />
+          `
+        }
         <${Cmd}
           text=${`github:NixOS/nixpkgs/${r.rev}`}
           caption="pin another flake's nixpkgs to it"
         />
         <${Runs} runs=${runs} revisions=${revisions} navigate=${navigate} />
-        ${metaReady &&
-        !entry &&
-        html`<div class="capt">
-          no store path is known for this version on ${system} — either Hydra
-          never built it (it does not build unfree or broken packages), or the
-          attribute does not evaluate at the revision that closed it — so cache
-          size, dependency and closure data are unavailable
-        </div>`}
-        ${entry &&
-        !entry.r &&
-        html`<div class="capt">
-          no runtime references were recorded for this build — either the path
-          genuinely references nothing, or this is a multi-output package whose
-          payload lives in sibling outputs (‑lib, ‑bin) the prototype does not
-          index
-        </div>`}
-        ${entry &&
-        (() => {
-          // A wrapper names its payload in its own references: the same
-          // attribute with -unwrapped. Say so, or the tiny NAR above reads
-          // as an error.
-          const inner = refsOf(entry)?.find(
-            (p) => refAttr(p) === `${attr}-unwrapped`,
-          );
-          return (
-            inner &&
-            html`<div class="capt">
-              this attribute is a wrapper — the application itself is${" "}
-              <${Link}
-                to=${{ pkg: refAttr(inner), ver: refVer(inner) }}
-                navigate=${navigate}
-                >${refAttr(inner)} ${refVer(inner)}<//
-              >; the installed size above is the wrapper's own
-            </div>`
-          );
-        })()}
-        ${entry?.o?.length &&
-        html`<div class="capt">
-          multi-output package — sibling outputs seen in consumers' closures:
-          ${" " + entry.o.map(([s, sz]) => `${s} ${fmtBytes(sz)}`).join(" · ")}
-        </div>`}
-        ${entry &&
-        html`
-          <${Deps}
-            refs=${refsOf(entry)}
-            src=${entry.rsrc}
-            navigate=${navigate}
-          />
-          <${DepDiff} refs=${refsOf(entry)} prevRefs=${refsOf(prevEntry)} />
-          <${UsedBy} rd=${rd} navigate=${navigate} />
-          ${entry.cs != null &&
+        ${
+          metaReady &&
+          !entry &&
           html`<div class="capt">
-            closure at census: <b>${fmtBytes(entry.cs)}</b>
-            ${` across ${entry.cn ?? "?"} paths`}
-          </div>`}
-          <div class="links">
-            <${ClosureLive} entry=${entry} />
-            <${GraphExplorer}
-              attr=${attr}
-              v=${v}
-              entry=${entry}
-              paths=${paths}
+            no store path is known for this version on ${system} — either Hydra
+            never built it (it does not build unfree or broken packages), or the
+            attribute does not evaluate at the revision that closed it — so
+            cache size, dependency and closure data are unavailable
+          </div>`
+        }
+        ${
+          entry &&
+          !entry.r &&
+          html`<div class="capt">
+            no runtime references were recorded for this build — either the path
+            genuinely references nothing, or this is a multi-output package
+            whose payload lives in sibling outputs (‑lib, ‑bin) the prototype
+            does not index
+          </div>`
+        }
+        ${
+          entry &&
+          (() => {
+            // A wrapper names its payload in its own references: the same
+            // attribute with -unwrapped. Say so, or the tiny NAR above reads
+            // as an error.
+            const inner = refsOf(entry)?.find(
+              (p) => refAttr(p) === `${attr}-unwrapped`,
+            );
+            return (
+              inner &&
+              html`<div class="capt">
+                this attribute is a wrapper — the application itself is${" "}
+                <${Link}
+                  to=${{ pkg: refAttr(inner), ver: refVer(inner) }}
+                  navigate=${navigate}
+                  >${refAttr(inner)} ${refVer(inner)}<//
+                >; the installed size above is the wrapper's own
+              </div>`
+            );
+          })()
+        }
+        ${
+          entry?.o?.length &&
+          html`<div class="capt">
+            multi-output package — sibling outputs seen in consumers' closures:
+            ${" " + entry.o.map(([s, sz]) => `${s} ${fmtBytes(sz)}`).join(" · ")}
+          </div>`
+        }
+        ${
+          entry &&
+          html`
+            <${Deps}
+              refs=${refsOf(entry)}
+              src=${entry.rsrc}
               navigate=${navigate}
             />
-          </div>
-        `}
+            <${DepDiff} refs=${refsOf(entry)} prevRefs=${refsOf(prevEntry)} />
+            <${UsedBy} rd=${rd} navigate=${navigate} />
+            ${
+              entry.cs != null &&
+              html`<div class="capt">
+                closure at census: <b>${fmtBytes(entry.cs)}</b>
+                ${` across ${entry.cn ?? "?"} paths`}
+              </div>`
+            }
+            <div class="links">
+              <${ClosureLive} entry=${entry} />
+              <${GraphExplorer}
+                attr=${attr}
+                v=${v}
+                entry=${entry}
+                paths=${paths}
+                navigate=${navigate}
+              />
+            </div>
+          `
+        }
       `}
     >
       <code>${v}</code>
@@ -214,9 +232,9 @@ function VersionRow({
       </span>
       <span class="rowsize muted">
         ${entry?.ns != null ? fmtBytes(entry.ns) : ""}
-        ${entry && entry.ok === 0
-          ? html`<span class="badge-dead">○</span>`
-          : ""}
+        ${
+          entry && entry.ok === 0 ? html`<span class="badge-dead">○</span>` : ""
+        }
       </span>
       <span class="muted"><a href=${archive}>${r.name}</a></span>
     <//>
@@ -464,12 +482,14 @@ function WeightChart({ attr, meta, vers }) {
           title="The size of this version's own store path — the uncompressed NAR archive Hydra built. Its dependencies are not included; for wrappers and multi-output packages this can be tiny while the real payload sits in the closure."
           ><i style="background:var(--chart-series)"></i>installed (NAR)</span
         >
-        ${hasCs &&
-        html`<span
-          class="whatis"
-          title="The store path plus everything it references, transitively — what a fresh machine has to download to run this version."
-          ><i style="background:var(--chart-removed)"></i>closure</span
-        >`}
+        ${
+          hasCs &&
+          html`<span
+            class="whatis"
+            title="The store path plus everything it references, transitively — what a fresh machine has to download to run this version."
+            ><i style="background:var(--chart-removed)"></i>closure</span
+          >`
+        }
       </div>
       <figure ref=${ref}>
         <svg
@@ -500,25 +520,36 @@ function WeightChart({ attr, meta, vers }) {
                 >${v.length > 10 ? v.slice(0, 9) + "…" : v}</text
               >`,
           )}
-          ${hasCs &&
-          html`<path class="series series-closure" d=${line((r) => r.e.cs)} />`}
+          ${
+            hasCs &&
+            html`<path
+              class="series series-closure"
+              d=${line((r) => r.e.cs)}
+            />`
+          }
           <path class="series" d=${line((r) => r.e.ns)} />
-          ${i !== null &&
-          html`<line
-            class="crosshair"
-            x1=${X(i)}
-            x2=${X(i)}
-            y1=${PLOT.top}
-            y2=${PLOT.top + PLOT_H}
-          />`}
+          ${
+            i !== null &&
+            html`<line
+              class="crosshair"
+              x1=${X(i)}
+              x2=${X(i)}
+              y1=${PLOT.top}
+              y2=${PLOT.top + PLOT_H}
+            />`
+          }
         </svg>
-        ${i !== null &&
-        html`<${Tooltip} x=${X(i)} width=${width}>
-          <span class="k">${rows[i].v}</span>
-          <b>${fmtBytes(rows[i].e.ns)}</b> installed
-          ${rows[i].e.cs != null &&
-          html`<div><b>${fmtBytes(rows[i].e.cs)}</b> closure</div>`}
-        <//>`}
+        ${
+          i !== null &&
+          html`<${Tooltip} x=${X(i)} width=${width}>
+            <span class="k">${rows[i].v}</span>
+            <b>${fmtBytes(rows[i].e.ns)}</b> installed
+            ${
+              rows[i].e.cs != null &&
+              html`<div><b>${fmtBytes(rows[i].e.cs)}</b> closure</div>`
+            }
+          <//>`
+        }
       </figure>
     </div>
   `;
@@ -620,8 +651,10 @@ function Timeline({
                   height=${rowH}
                   fill="transparent"
                 />
-                ${showLabels &&
-                html`<text class="tl-label" x="0" y=${y + 11}>${v}</text>`}
+                ${
+                  showLabels &&
+                  html`<text class="tl-label" x="0" y=${y + 11}>${v}</text>`
+                }
                 ${runsOf(hist[v]).map(([s, e]) => {
                   // A single-revision run would otherwise be invisible, so
                   // every bar gets a 2px floor.
@@ -640,19 +673,21 @@ function Timeline({
             `;
           })}
         </svg>
-        ${hover &&
-        html`<div
-          class="tip"
-          style=${`left:${gutter}px; top:${hover.y + rowH}px`}
-        >
-          <b>${hover.v}</b>
-          ${runsOf(hist[hover.v]).map(
-            ([s, e]) =>
-              html`<div class="k">
-                ${revisions[s].date}${s === e ? "" : ` → ${revisions[e].date}`}
-              </div>`,
-          )}
-        </div>`}
+        ${
+          hover &&
+          html`<div
+            class="tip"
+            style=${`left:${gutter}px; top:${hover.y + rowH}px`}
+          >
+            <b>${hover.v}</b>
+            ${runsOf(hist[hover.v]).map(
+              ([s, e]) =>
+                html`<div class="k">
+                  ${revisions[s].date}${s === e ? "" : ` → ${revisions[e].date}`}
+                </div>`,
+            )}
+          </div>`
+        }
       </figure>
     </div>
   `;

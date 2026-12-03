@@ -13,6 +13,7 @@ app.js only ever sees plain offsets.
 
     close-tip.py <src.json> <dest.json>
 """
+
 import json
 import sys
 

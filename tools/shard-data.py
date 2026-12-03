@@ -16,6 +16,7 @@ versions (the offset index/versions.json records); a digest still current at
 tip has not closed and rides in the tip month's shard until it does. The
 yearly rollup job later merges a finished year's months into one year file.
 """
+
 import argparse
 import gzip
 import json

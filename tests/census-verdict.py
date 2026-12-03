@@ -17,6 +17,7 @@ re-check, which is what this pins.
 
 Four seed digests, one per outcome, with the transport stubbed: no network.
 """
+
 import gzip
 import importlib.util
 import json

@@ -58,21 +58,27 @@ export function CacheBadge({ entry }) {
         class=${unknown ? "badge-unknown" : alive ? "badge-ok" : "badge-dead"}
       >
         ${unknown ? "◍" : alive ? "●" : "○"}
-        ${unknown
-          ? " asking the cache"
-          : alive
-            ? ` still substitutable${verified ? "" : " (census)"}`
-            : " no longer in the cache"}
+        ${
+          unknown
+            ? " asking the cache"
+            : alive
+              ? ` still substitutable${verified ? "" : " (census)"}`
+              : " no longer in the cache"
+        }
       </span>
-      ${fs != null &&
-      html`<span class="muted">
-        · ${fmtBytes(fs)} download · ${fmtBytes(ns)} installed</span
-      >`}
-      ${alive &&
-      live?.url &&
-      html`<span>
-        · <a href=${CACHE_URL + live.url} rel="nofollow">download the NAR</a>
-      </span>`}
+      ${
+        fs != null &&
+        html`<span class="muted">
+          · ${fmtBytes(fs)} download · ${fmtBytes(ns)} installed</span
+        >`
+      }
+      ${
+        alive &&
+        live?.url &&
+        html`<span>
+          · <a href=${CACHE_URL + live.url} rel="nofollow">download the NAR</a>
+        </span>`
+      }
     </div>
   `;
 }
@@ -88,9 +94,11 @@ export function Deps({ refs, src, navigate }) {
   return html`
     <div class="capt">
       links against ${refs.length} paths directly
-      ${src
-        ? ` (from its ${src} output's narinfo — the default output is a stub)`
-        : " (from its narinfo)"}
+      ${
+        src
+          ? ` (from its ${src} output's narinfo — the default output is a stub)`
+          : " (from its narinfo)"
+      }
     </div>
     <div class="chips">
       ${shown.map((p) =>
@@ -107,10 +115,12 @@ export function Deps({ refs, src, navigate }) {
               ${refName(p)}
             </span>`,
       )}
-      ${refs.length > shown.length &&
-      html`<button class="more" onClick=${() => setShowAll(true)}>
-        +${refs.length - shown.length} more
-      </button>`}
+      ${
+        refs.length > shown.length &&
+        html`<button class="more" onClick=${() => setShowAll(true)}>
+          +${refs.length - shown.length} more
+        </button>`
+      }
     </div>
   `;
 }
@@ -138,10 +148,12 @@ export function UsedBy({ rd, navigate }) {
           <//>
         `,
       )}
-      ${rd.l.length > shown.length &&
-      html`<button class="more" onClick=${() => setShowAll(true)}>
-        +${rd.l.length - shown.length} more
-      </button>`}
+      ${
+        rd.l.length > shown.length &&
+        html`<button class="more" onClick=${() => setShowAll(true)}>
+          +${rd.l.length - shown.length} more
+        </button>`
+      }
     </div>
   `;
 }
@@ -184,10 +196,12 @@ export function DepDiff({ refs, prevRefs }) {
     <div class="capt">vs the previous version (${items.length} changes)</div>
     <div class="depdiff delta">
       ${shown}
-      ${items.length > shown.length &&
-      html`<button class="more" onClick=${() => setShowAll(true)}>
-        +${items.length - shown.length} more
-      </button>`}
+      ${
+        items.length > shown.length &&
+        html`<button class="more" onClick=${() => setShowAll(true)}>
+          +${items.length - shown.length} more
+        </button>`
+      }
     </div>
   `;
 }
@@ -585,9 +599,9 @@ export function GraphExplorer({ attr, v, entry, navigate }) {
       <div class="capt" style="margin-top:0.4rem">
         the complete runtime closure, fetched live from
         <a href="https://cache.nixos.org">cache.nixos.org</a>:
-        <b>${state.count} paths · ${fmtBytes(state.total)}</b>${state.complete
-          ? ""
-          : ` (stopped at ${WALK_CAP} paths)`}
+        <b>${state.count} paths · ${fmtBytes(state.total)}</b>${
+          state.complete ? "" : ` (stopped at ${WALK_CAP} paths)`
+        }
       </div>
     </div>
   `;

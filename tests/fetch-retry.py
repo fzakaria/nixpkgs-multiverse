@@ -9,6 +9,7 @@ has. The policy is worth a test because it is written once and only ever
 exercised by a network that misbehaves: one unretried handshake timeout used to
 discard every listing a backfill had already fetched.
 """
+
 import importlib.util
 import io
 import os

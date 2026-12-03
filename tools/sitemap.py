@@ -16,15 +16,14 @@ most versions, as the closest thing to a popularity signal the index holds.
     sitemap.py <origin> <versions.json> <revisions.json> <releases.json> \
         <docs-dir> <dest.xml> <limit>
 """
+
 import json
 import os
 import sys
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 
-(origin, versions_src, revisions_src, releases_src, docs_dir, dest, limit) = sys.argv[
-    1:8
-]
+origin, versions_src, revisions_src, releases_src, docs_dir, dest, limit = sys.argv[1:8]
 limit = int(limit)
 
 versions = json.load(open(versions_src))["attrs"]

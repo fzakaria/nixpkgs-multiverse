@@ -29,15 +29,17 @@ function ReleaseRow({ name, r, near, selected, bulk, navigate }) {
           text=${`nix run ${FLAKE}#${name}.hello`}
           caption="run anything out of this release, backports included"
         />
-        ${near &&
-        html`<div class="links">
-          <${Link}
-            to=${{ view: "revisions", rev: near.rev.slice(0, REV_ABBREV) }}
-            navigate=${navigate}
-          >
-            unstable as of ${r.date} →
-          <//>
-        </div>`}
+        ${
+          near &&
+          html`<div class="links">
+            <${Link}
+              to=${{ view: "revisions", rev: near.rev.slice(0, REV_ABBREV) }}
+              navigate=${navigate}
+            >
+              unstable as of ${r.date} →
+            <//>
+          </div>`
+        }
       `}
     >
       <code>${name}</code>

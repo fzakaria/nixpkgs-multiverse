@@ -78,14 +78,16 @@ function LineChart({ title, sub, rows, value, format, unit, tickFormat }) {
           )}
           <path class="area" d=${area} />
           <path class="series" d=${line} />
-          ${i !== null &&
-          html`<line
-            class="crosshair"
-            x1=${X(i)}
-            x2=${X(i)}
-            y1=${PLOT.top}
-            y2=${PLOT.top + PLOT_H}
-          />`}
+          ${
+            i !== null &&
+            html`<line
+              class="crosshair"
+              x1=${X(i)}
+              x2=${X(i)}
+              y1=${PLOT.top}
+              y2=${PLOT.top + PLOT_H}
+            />`
+          }
           <circle
             class="enddot"
             cx=${X(i ?? last)}
@@ -93,11 +95,13 @@ function LineChart({ title, sub, rows, value, format, unit, tickFormat }) {
             r="4"
           />
         </svg>
-        ${i !== null &&
-        html`<${Tooltip} x=${X(i)} width=${width}>
-          <span class="k">${rows[i].month}</span>
-          <b>${format(pts[i])}</b> ${unit}
-        <//>`}
+        ${
+          i !== null &&
+          html`<${Tooltip} x=${X(i)} width=${width}>
+            <span class="k">${rows[i].month}</span>
+            <b>${format(pts[i])}</b> ${unit}
+          <//>`
+        }
       </figure>
       <details class="tableview">
         <summary>table view</summary>
@@ -212,11 +216,13 @@ function ChurnChart({ rows }) {
               >`,
           )}
         </svg>
-        ${i !== null &&
-        html`<${Tooltip} x=${X(i)} width=${width}>
-          <span class="k">${rows[i].month}</span> <b>+${rows[i].added}</b> /
-          <b>−${rows[i].removed}</b>
-        <//>`}
+        ${
+          i !== null &&
+          html`<${Tooltip} x=${X(i)} width=${width}>
+            <span class="k">${rows[i].month}</span> <b>+${rows[i].added}</b> /
+            <b>−${rows[i].removed}</b>
+          <//>`
+        }
       </figure>
       <details class="tableview">
         <summary>table view</summary>
@@ -288,14 +294,16 @@ function Leaderboard({
             )}
           </tbody>
         </table>
-        ${remaining > 0 &&
-        html`<button
-          class="more"
-          onClick=${() => setLimit(limit + page)}
-          style="margin-top:0.4rem"
-        >
-          ${`show ${Math.min(page, remaining)} more · ${remaining.toLocaleString()} remaining →`}
-        </button>`}
+        ${
+          remaining > 0 &&
+          html`<button
+            class="more"
+            onClick=${() => setLimit(limit + page)}
+            style="margin-top:0.4rem"
+          >
+            ${`show ${Math.min(page, remaining)} more · ${remaining.toLocaleString()} remaining →`}
+          </button>`
+        }
       </div>
     </div>
   `;
@@ -321,13 +329,15 @@ function CacheHealth({ navigate }) {
         <div class="v">${t.matched.toLocaleString()}</div>
         <div class="l">
           versions with a known store
-          path${t.universe &&
-          html`${" "}<span
-              title="The unmatched remainder is a limit of name matching, not evidence of deletion: unfree and broken packages were never built by Hydra at all, and some derivation names drifted from their attribute."
-              style="cursor:help; border-bottom:1px dotted currentColor"
-              >(${Math.round((100 * t.matched) / t.universe)}% of${" "}
-              ${t.universe.toLocaleString()})</span
-            >`}
+          path${
+            t.universe &&
+            html`${" "}<span
+                title="The unmatched remainder is a limit of name matching, not evidence of deletion: unfree and broken packages were never built by Hydra at all, and some derivation names drifted from their attribute."
+                style="cursor:help; border-bottom:1px dotted currentColor"
+                >(${Math.round((100 * t.matched) / t.universe)}% of${" "}
+                ${t.universe.toLocaleString()})</span
+              >`
+          }
         </div>
       </div>
       <div class="kpi">
@@ -353,31 +363,35 @@ function CacheHealth({ navigate }) {
       unit="% alive"
     />
 
-    ${bloat.length > 2 &&
-    html`
-      <${LineChart}
-        title="The bloat curve"
-        sub="Median installed (NAR) size of the package versions closing in each year. Measured from the cache's own records, not from changelogs."
-        rows=${bloat.map((b) => ({ ...b, month: String(b.y) }))}
-        value=${(r) => r.medianNs}
-        format=${fmtBytes}
-        tickFormat=${fmtBytes}
-        unit="median installed size"
-      />
-    `}
-    ${census.bloat.filter((b) => b.medianNd != null).length > 2 &&
-    html`
-      <${LineChart}
-        title="Dependencies per package"
-        sub="Median count of direct runtime references, by the year a version last shipped."
-        rows=${census.bloat
-          .filter((b) => b.medianNd != null)
-          .map((b) => ({ ...b, month: String(b.y) }))}
-        value=${(r) => r.medianNd}
-        format=${(v) => v.toFixed(1)}
-        unit="median direct deps"
-      />
-    `}
+    ${
+      bloat.length > 2 &&
+      html`
+        <${LineChart}
+          title="The bloat curve"
+          sub="Median installed (NAR) size of the package versions closing in each year. Measured from the cache's own records, not from changelogs."
+          rows=${bloat.map((b) => ({ ...b, month: String(b.y) }))}
+          value=${(r) => r.medianNs}
+          format=${fmtBytes}
+          tickFormat=${fmtBytes}
+          unit="median installed size"
+        />
+      `
+    }
+    ${
+      census.bloat.filter((b) => b.medianNd != null).length > 2 &&
+      html`
+        <${LineChart}
+          title="Dependencies per package"
+          sub="Median count of direct runtime references, by the year a version last shipped."
+          rows=${census.bloat
+            .filter((b) => b.medianNd != null)
+            .map((b) => ({ ...b, month: String(b.y) }))}
+          value=${(r) => r.medianNd}
+          format=${(v) => v.toFixed(1)}
+          unit="median direct deps"
+        />
+      `
+    }
 
     <${Leaderboard}
       title="The immortals"
@@ -479,14 +493,16 @@ export function Stats({ stats, revisions, navigate }) {
 
     <${ChurnChart} rows=${stats.monthly} />
 
-    ${revisions.length > 1 &&
-    html`
-      <h2>The universe</h2>
-      <p class="muted">
-        Every package version the cache could measure, drawn at once.
-      </p>
-      <${Universe} revisions=${revisions} navigate=${navigate} />
-    `}
+    ${
+      revisions.length > 1 &&
+      html`
+        <h2>The universe</h2>
+        <p class="muted">
+          Every package version the cache could measure, drawn at once.
+        </p>
+        <${Universe} revisions=${revisions} navigate=${navigate} />
+      `
+    }
 
     <${CacheHealth} navigate=${navigate} />
   `;

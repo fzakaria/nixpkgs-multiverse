@@ -27,6 +27,7 @@ The census `at` field is the index tip's date, not today: the build runs in a
 sandbox with no clock worth trusting, and the data is only as fresh as the
 newest revision it covers anyway.
 """
+
 import glob
 import gzip
 import json

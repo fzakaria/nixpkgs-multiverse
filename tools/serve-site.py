@@ -10,6 +10,7 @@ site is unaffected.)
 
     SITE_ROOT=<dir> serve-site.py [port]
 """
+
 import functools
 import http.server
 import os

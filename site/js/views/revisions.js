@@ -41,10 +41,12 @@ function RevPins({ off, navigate }) {
         `,
       )}
     </div>
-    ${pins.length > shown.length &&
-    html`<button class="more" onClick=${() => setShowAll(true)}>
-      show all ${pins.length.toLocaleString()}
-    </button>`}
+    ${
+      pins.length > shown.length &&
+      html`<button class="more" onClick=${() => setShowAll(true)}>
+        show all ${pins.length.toLocaleString()}
+      </button>`
+    }
   `;
 }
 
@@ -85,11 +87,13 @@ function RevRow({ r, off, selected, churn, bulk, navigate }) {
           text=${`nix run ${FLAKE}#${label(r)}.hello`}
           caption="run anything out of this revision"
         />
-        ${pins
-          ? html`<${RevPins} off=${off} navigate=${navigate} />`
-          : html`<button class="more" onClick=${() => setPins(true)}>
-              show the package versions pinned here
-            </button>`}
+        ${
+          pins
+            ? html`<${RevPins} off=${off} navigate=${navigate} />`
+            : html`<button class="more" onClick=${() => setPins(true)}>
+                show the package versions pinned here
+              </button>`
+        }
       `}
     >
       <span>${r.date}</span>
@@ -97,12 +101,14 @@ function RevRow({ r, off, selected, churn, bulk, navigate }) {
         ><a href=${COMMIT_URL + r.rev}>${r.rev.slice(0, REV_ABBREV)}</a></code
       >
       <span class="delta">
-        ${churn &&
-        html`${churn[0]
-          ? html`<span class="a">+${churn[0]}</span>`
-          : null}${churn[0] && churn[1] ? " " : ""}${churn[1]
-          ? html`<span class="d">−${churn[1]}</span>`
-          : null}`}
+        ${
+          churn &&
+          html`${
+            churn[0] ? html`<span class="a">+${churn[0]}</span>` : null
+          }${churn[0] && churn[1] ? " " : ""}${
+            churn[1] ? html`<span class="d">−${churn[1]}</span>` : null
+          }`
+        }
       </span>
       <span class="muted"><a href=${archive}>${r.name}</a></span>
     <//>
@@ -145,11 +151,13 @@ export function Revisions({ route, revisions, stats, navigate }) {
         />
       `,
     )}
-    ${limit < all.length &&
-    html`<button class="more" onClick=${() => setShown(limit + REV_PAGE)}>
-      ${`show ${Math.min(REV_PAGE, all.length - limit)} more · ${(
-        all.length - limit
-      ).toLocaleString()} older revisions remaining`}
-    </button>`}
+    ${
+      limit < all.length &&
+      html`<button class="more" onClick=${() => setShown(limit + REV_PAGE)}>
+        ${`show ${Math.min(REV_PAGE, all.length - limit)} more · ${(
+          all.length - limit
+        ).toLocaleString()} older revisions remaining`}
+      </button>`
+    }
   `;
 }
