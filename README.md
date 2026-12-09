@@ -34,8 +34,8 @@ Questions, ideas, and "does it handle X?" are welcome in the
 
 <!-- BEGIN index-status -->
 
-- **327,214 package versions** across **32,958 attributes**, from **1,590 revisions**
-- 2012-07-05 → 2026-12-01, newest [`c555305170f8`](https://github.com/NixOS/nixpkgs/commit/c555305170f8bdcc9d420912c04cdf3d6d61d08c) · [`nixos-27.05pre1133805`](https://releases.nixos.org/?prefix=nixos/unstable/nixos-27.05pre1133805.c555305170f8/)
+- **328,207 package versions** across **32,996 attributes**, from **1,591 revisions**
+- 2012-07-05 → 2026-12-06, newest [`f13cc2263db2`](https://github.com/NixOS/nixpkgs/commit/f13cc2263db2091fb4650f8029eb334455cbde33) · [`nixos-27.05pre1137158`](https://releases.nixos.org/?prefix=nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/)
 
 <!-- END index-status -->
 

@@ -9538,5 +9538,11 @@
   "date": "2026-12-01",
   "name": "nixos-27.05pre1133805.c555305170f8",
   "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io="
+ },
+ {
+  "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+  "date": "2026-12-06",
+  "name": "nixos-27.05pre1137158.f13cc2263db2",
+  "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA="
  }
 ]
