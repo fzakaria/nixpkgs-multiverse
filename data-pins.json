@@ -2,332 +2,332 @@
  "baseUrl": "https://github.com/fzakaria/nixpkgs-multiverse/releases/download",
  "files": {
   "closures-2012.json.gz": {
-   "narHash": "sha256-zQBtDAqrIhk/EDWF1d+KTClw0bA0iUgFpvZ8tnyOSbw=",
-   "tag": "data-20261215"
+   "narHash": "sha256-h7rTnV0uJ7fj5e+gMVm4I+hLZkkA7YDZJF77B7Xm16o=",
+   "tag": "data-20261216"
   },
   "closures-2013.json.gz": {
-   "narHash": "sha256-gTOcEekBAvySGDzFmaPzVtPQg/gW2GT3y8Yu3KQchkc=",
-   "tag": "data-20261215"
+   "narHash": "sha256-YwA5GGsuk8saPY6H5bhnzOST5AmrQeJlEFAWCw8n/Xw=",
+   "tag": "data-20261216"
   },
   "closures-2016.json.gz": {
-   "narHash": "sha256-TyYR94BovUZYRjavI8Eh+bbbptwmn7rtIy7TT2jUipg=",
-   "tag": "data-20261215"
+   "narHash": "sha256-CMmV5cakh2dU+B0bE+KXsGMZasNde3+DN1rPo7P/wgc=",
+   "tag": "data-20261216"
   },
   "closures-2017.json.gz": {
-   "narHash": "sha256-kHJe3FdX9YjXLr5C+6/wwPld41syC+yv3R+e3bhhgTU=",
-   "tag": "data-20261215"
+   "narHash": "sha256-o9p8Q1Zd4GAyx1bIq+J3RRiNGlgGxFip+yvX1EaEKuw=",
+   "tag": "data-20261216"
   },
   "closures-2018.json.gz": {
-   "narHash": "sha256-l2jhXh+i3C0ZhQUAtOMdQPiTmxBWdXuB1Nzs7H3k1Rk=",
-   "tag": "data-20261215"
+   "narHash": "sha256-yBa2NYyNRs8NyoqFq/9qcuDNM75ca7Vky9kZhrUjVzA=",
+   "tag": "data-20261216"
   },
   "closures-2019.json.gz": {
-   "narHash": "sha256-/bHCrMwJ/T4vP9RMEBnO4KYKfVZleoRZTc/2T2L0OXI=",
-   "tag": "data-20261215"
+   "narHash": "sha256-Nt2fYT0jC0ezysI5jSzBB92lA8i/E17fxOaubV3ZwEk=",
+   "tag": "data-20261216"
   },
   "closures-2020.json.gz": {
-   "narHash": "sha256-Hql4U1eMAetp4rXyl1S2qqwJA1jXmZIG4G4e3eycixY=",
-   "tag": "data-20261215"
+   "narHash": "sha256-NLuMQYYZvhSRa8tWaJaF8mNG2RDCXACNkt9HkVzVU0U=",
+   "tag": "data-20261216"
   },
   "closures-2021.json.gz": {
-   "narHash": "sha256-Q3kEJE5Ay7uvIqQ3k0WfSoyqSlEG1C/qkRIYmAoFG8c=",
-   "tag": "data-20261215"
+   "narHash": "sha256-VowMnReFNnLgFfG9dSYtuPql0XFgpS9U4pbu+eHUUHo=",
+   "tag": "data-20261216"
   },
   "closures-2022.json.gz": {
-   "narHash": "sha256-GE1kPwXTaMcOUCIQ5gSq/enqXoOLtagSir6gdNsfHXY=",
-   "tag": "data-20261215"
+   "narHash": "sha256-U8ew/xKLFU2iYnrlfgI0yWRFPvYZuXF/2DfkECh/L5k=",
+   "tag": "data-20261216"
   },
   "closures-2023.json.gz": {
-   "narHash": "sha256-G/FtBpCIjDw91qgc/OzpBCXdLPJ3ons9PJaYscUJako=",
-   "tag": "data-20261215"
+   "narHash": "sha256-3LBXyQWQB2bP+ogEaURklVQl7jqEuHQHJj1P3QR/bnE=",
+   "tag": "data-20261216"
   },
   "closures-2024.json.gz": {
-   "narHash": "sha256-vSFwZqhRMOpwdLKPPsGozaNECuHBmWEKgcTUQGBEce0=",
-   "tag": "data-20261215"
+   "narHash": "sha256-Xe0XO0RIop95U6yP2Yywm76ElEGWYlNiedX4w1/GQD0=",
+   "tag": "data-20261216"
   },
   "closures-2025.json.gz": {
-   "narHash": "sha256-I5vaFRXL+/CZVzK44PNZldfRXfBw6vU+xXe3V4H3qGY=",
-   "tag": "data-20261215"
+   "narHash": "sha256-SUsWBaGZ4nRnNan9pbAaAnBGCt/TVwKbr3vyixENWN8=",
+   "tag": "data-20261216"
   },
   "closures-2026-01.json.gz": {
-   "narHash": "sha256-n3WvTpaCD8Og906vklLAndlPNx48m5vTjK6P0oMOkVg=",
-   "tag": "data-20261215"
+   "narHash": "sha256-aX9plBciA+gjj5klXbyENjvlhMZpMbqpGmw5vNcDClw=",
+   "tag": "data-20261216"
   },
   "closures-2026-02.json.gz": {
-   "narHash": "sha256-cFfnYKESu8IpiFGsVr4ix/DX7g2AR6bBghkv/Sw+kTA=",
-   "tag": "data-20261215"
+   "narHash": "sha256-Q1gykVMS8SAUdzrlSzhDXm84hafPJLKNYa/21dOG+OQ=",
+   "tag": "data-20261216"
   },
   "closures-2026-03.json.gz": {
-   "narHash": "sha256-OyPWjJ0iquO0xy3gjZZuAPyk66Pi89YWkXGGWx/mQtc=",
-   "tag": "data-20261215"
+   "narHash": "sha256-Y/fHFM7tYZEfhpfEUoqR+VwLm1uNR6lZSfgWHmWRivk=",
+   "tag": "data-20261216"
   },
   "closures-2026-04.json.gz": {
-   "narHash": "sha256-QfrcmLrcJyEifyfOpcUXih0TA3ANotDmh+vSzCOejJM=",
-   "tag": "data-20261215"
+   "narHash": "sha256-UjKPMfw+aIM2/AozeY0sBFxLB8bSTouGVB5qFB6ePPI=",
+   "tag": "data-20261216"
   },
   "closures-2026-05.json.gz": {
-   "narHash": "sha256-P2ukxWhGOpWAYHyyBWTm3igMgoODFoHbR4yTCORV9fw=",
-   "tag": "data-20261215"
+   "narHash": "sha256-DZgzJLcjR28mf97/7Ev9qnLXQpQDO74abe3MK6SL9ao=",
+   "tag": "data-20261216"
   },
   "closures-2026-06.json.gz": {
-   "narHash": "sha256-VklTlOGk86qo3P7mRD6ynA3oEIcLMRYtoi3V51oiw4o=",
-   "tag": "data-20261215"
+   "narHash": "sha256-cBpS1sKwXQozyB5VK9n3PZpPGsK6Lz8xT4hwuWR8QNU=",
+   "tag": "data-20261216"
   },
   "closures-2026-07.json.gz": {
-   "narHash": "sha256-cESnhK4KEtgDhVG2lBdC5AHI7QZNBvvy2GMdRopMVPE=",
-   "tag": "data-20261215"
+   "narHash": "sha256-v5OPskey6wNsr86U41pGsQeFJmrswXg9LG/Ze8wWQ2k=",
+   "tag": "data-20261216"
   },
   "closures-2026-08.json.gz": {
-   "narHash": "sha256-b83dBontxbJrj3doLMfbu5oNIarrhGjMvsvGPAxzyuk=",
-   "tag": "data-20261215"
+   "narHash": "sha256-v/b1a3UH/fBVBxgiT7ICHgyAr3aUXS9Au60P+Z5wi2g=",
+   "tag": "data-20261216"
   },
   "closures-2026-09.json.gz": {
-   "narHash": "sha256-6MtfX5yOxjg5NIJEgQ8OYSi3aw6DCLT9vtYokZwb5k8=",
-   "tag": "data-20261215"
+   "narHash": "sha256-LrHtnnE8O4qfr+VIi6LjX1PufpOqBrRUmzdK7db7HXo=",
+   "tag": "data-20261216"
   },
   "closures-2026-10.json.gz": {
-   "narHash": "sha256-GKGs66xA7GccgqM7JKMWWMNj/9XFVglN114JfYxkEqY=",
-   "tag": "data-20261215"
+   "narHash": "sha256-mzIv+ur+TMWmB5vCJ/Aw32RS/zsAFFpArB3QENlYptc=",
+   "tag": "data-20261216"
   },
   "closures-2026-11.json.gz": {
-   "narHash": "sha256-2Y2E0Y2KvzH0bQroYZ64agtmYLrp9kYmZOzRnFXAz/0=",
-   "tag": "data-20261215"
+   "narHash": "sha256-1XnnZbS6+lwFLy0tD3i/hr6d0Q6x8eY46RWblI2jLnQ=",
+   "tag": "data-20261216"
   },
   "closures-2026-12.json.gz": {
-   "narHash": "sha256-cvb01FnPOehrA8ZRoDxUUDEcpBYV8rJweTFaXy/6TqY=",
-   "tag": "data-20261215"
+   "narHash": "sha256-h2i+1Swr9LCUDTtOKaGk4raFMvAjWpCH8ZRDXG0GK7U=",
+   "tag": "data-20261216"
   },
   "info-indexed-2012.json.gz": {
-   "narHash": "sha256-6e6QtlkNQQWaZysrREQ0opatv3MJFPV7QSryfl57clM=",
-   "tag": "data-20261215"
+   "narHash": "sha256-2/jEY3gYoI8xD5a9zCJ19ofPAhNXP+bQyNC9P1aSsbY=",
+   "tag": "data-20261216"
   },
   "info-indexed-2013.json.gz": {
-   "narHash": "sha256-Ctf8FaFuZh0P9Lv85ldkOwgIEsxZQP6V+Y3Gr7Ma6Xs=",
-   "tag": "data-20261215"
+   "narHash": "sha256-uQ6FcPFt6BQND6x2xALbftSU26+aWYA+mjMa034iWfU=",
+   "tag": "data-20261216"
   },
   "info-indexed-2016.json.gz": {
-   "narHash": "sha256-r0QG7S6YNIWgo8hYZV1ceYelj1BUIw+WGM2KikVYabw=",
-   "tag": "data-20261215"
+   "narHash": "sha256-ybTGIhIh1kXHLD2aSGcW2KwQjHt9fpsGObaQJ689ogQ=",
+   "tag": "data-20261216"
   },
   "info-indexed-2017.json.gz": {
-   "narHash": "sha256-rj8eiC4hhv2oS4/r5BmHKZ7x9DckviE6h/ZCvLUfeBA=",
-   "tag": "data-20261215"
+   "narHash": "sha256-FrgZb2XrWxrbq5HwoqaW0QebZKSf80PNH2KzxmwEMVQ=",
+   "tag": "data-20261216"
   },
   "info-indexed-2018.json.gz": {
-   "narHash": "sha256-NvtVPrJva14IUcbIW/siRPY+pv84j2gbRMxGzDscBJI=",
-   "tag": "data-20261215"
+   "narHash": "sha256-Ord5jwAMm1ls0piRlzyCjkkLfh5eKDW1AK+X94IS498=",
+   "tag": "data-20261216"
   },
   "info-indexed-2019.json.gz": {
-   "narHash": "sha256-S10pe/XcHZjQlJatgpYYg0d5d9PvZLCTqXcjB+sg9cw=",
-   "tag": "data-20261215"
+   "narHash": "sha256-Og3bpI0IYxN6WHS/WYnBgNf+samXuEQ/me62lm1000M=",
+   "tag": "data-20261216"
   },
   "info-indexed-2020.json.gz": {
-   "narHash": "sha256-tFT1SFCHdUrfcZJUb/LhzGFUO1Rs70COndOiubMPilw=",
-   "tag": "data-20261215"
+   "narHash": "sha256-XRXey4O/o+JgO2WFg2waVvugDnyRs71R+ojFWLekObs=",
+   "tag": "data-20261216"
   },
   "info-indexed-2021.json.gz": {
-   "narHash": "sha256-WGvVLbXfree9FzCsewur48hmccMjJMvAzaDI8ms+G8E=",
-   "tag": "data-20261215"
+   "narHash": "sha256-ZvvhvHHKwR9lohwhiwmqW7xEOqmiegzPPMcfPMDi0O4=",
+   "tag": "data-20261216"
   },
   "info-indexed-2022.json.gz": {
-   "narHash": "sha256-DpBhcpAGGe5sPb6GBxke/yqEYq3ljiiXM/Rw8yScWuM=",
-   "tag": "data-20261215"
+   "narHash": "sha256-HTzfkrC8tQ4pNo9ZwAUtsGvrcJnVqtcgEOnhlTRD7pI=",
+   "tag": "data-20261216"
   },
   "info-indexed-2023.json.gz": {
-   "narHash": "sha256-Sxm/PBRGVaeiyFjIkSd7Ni3knJyNVGamjyfpfYuOfWg=",
-   "tag": "data-20261215"
+   "narHash": "sha256-5SQ0x1xMFL9oKs12hlsMi+R5Mb9kqzTL90rOAMvAfgg=",
+   "tag": "data-20261216"
   },
   "info-indexed-2024.json.gz": {
-   "narHash": "sha256-tzt0/cZv1IzaEtwOJliS8rdijNUF+3gJjAaO7xCzxTE=",
-   "tag": "data-20261215"
+   "narHash": "sha256-gx+mCDrsvQO+9iY/u49tgvYqko5dh8szmMYKS5KeJ00=",
+   "tag": "data-20261216"
   },
   "info-indexed-2025.json.gz": {
-   "narHash": "sha256-sBZtx5HXNKW3qC1FBrWrk/f6huTXx9Po/wBpTMdPhKk=",
-   "tag": "data-20261215"
+   "narHash": "sha256-gvE8MJ0nSXRMWwFZFel2BJ8LbYbhRO5g0fT8B/whi70=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-01.json.gz": {
-   "narHash": "sha256-GQGgY7wUdvwG4bO2Sz/3/xnbHxpHgeMa5LaU2PzRUg8=",
-   "tag": "data-20261215"
+   "narHash": "sha256-V1w0O8ZPQwgNLRkZUHYrV5PF5ck9GE56PQpzvP4d6OA=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-02.json.gz": {
-   "narHash": "sha256-44UXc+Em517njDOLLJD0/GP2bSpyFpiMS/54NXLzDtU=",
-   "tag": "data-20261215"
+   "narHash": "sha256-16P5jUvMKyb1qrDqz1cuO7g1lKQXspmYejjnK1PRwaA=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-03.json.gz": {
-   "narHash": "sha256-OqDthcrNtpgqeLaeFQ5F7Loh+gy1l2K1Qp2rEhLLqAc=",
-   "tag": "data-20261215"
+   "narHash": "sha256-/qO6IwRd9WrOd4m7D5zwGJrPPKUInoa4GStSYJteKek=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-04.json.gz": {
-   "narHash": "sha256-o1uaMFErgAYbsHp28TqvQxdXvqsefBuriMUGJCwTORY=",
-   "tag": "data-20261215"
+   "narHash": "sha256-Rnbk60pud3sg29+KKe5Few2fr+8T/WOL46UdUyzIeQQ=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-05.json.gz": {
-   "narHash": "sha256-hz68jR/UJaMMElKbDKLjTphFycyHDyyvRoLQCtda5Eo=",
-   "tag": "data-20261215"
+   "narHash": "sha256-4YpYku/o53KBYNDorRe73Zfuo5EvsMZ/kRQVBFU7pMg=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-06.json.gz": {
-   "narHash": "sha256-wYyN35hLAYYPNaPoRIG3NvC5L46LiaA192LFqSjnRe0=",
-   "tag": "data-20261215"
+   "narHash": "sha256-zIvhpkKeBKz491VZowkko/bylQZIUGiGUT3xOIGN8sc=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-07.json.gz": {
-   "narHash": "sha256-173oAT18k7NFHwAA5jjdDOa6r+JD5dCEQIcuzFC3nSA=",
-   "tag": "data-20261215"
+   "narHash": "sha256-4RvZD9bfYwJ9u4YHbEk8WRSc3i+CCFCrHqIO6P9n6bs=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-08.json.gz": {
-   "narHash": "sha256-aeF5cjVx5OuM1JxGR3Zl1sKu4WJ4YsUvqG/O255xGLw=",
-   "tag": "data-20261215"
+   "narHash": "sha256-P+AGzswhyNq9y/DKyFUN3Iulc5ObyemDM/uA8HUh7IM=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-09.json.gz": {
-   "narHash": "sha256-9GdBBB7Ib9pA5N0F4vPqknH/nDvbGQXwqW4v0yts5DY=",
-   "tag": "data-20261215"
+   "narHash": "sha256-kueH7BIvJ+THNeYGB1KsmF/19g6BLV93AHSfZTdEijQ=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-10.json.gz": {
-   "narHash": "sha256-LxGkRzJEtXjUn7/MqlS/6shhuR4B8wGJPxYRun1/gEw=",
-   "tag": "data-20261215"
+   "narHash": "sha256-bjL+a71e79hBXo4wrO1J9qYHdmB6hfZetL3vZ8W5JHc=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-11.json.gz": {
-   "narHash": "sha256-/aOTqDmguy/joIZigl5Gb+yDAEF/Mt5Ppfv+KnG5PQ8=",
-   "tag": "data-20261215"
+   "narHash": "sha256-qoDjokDx6FmegH+7O8O1yROGtBGvuZGU355Hi5pLKJg=",
+   "tag": "data-20261216"
   },
   "info-indexed-2026-12.json.gz": {
-   "narHash": "sha256-02yLgjix/TUverePZTa10nesIzDKPzvt98E/r/AuMbQ=",
-   "tag": "data-20261215"
+   "narHash": "sha256-b2g8LEhqtz+jz72nx+JW2gDs2poKlCx63ivrW3cWoXQ=",
+   "tag": "data-20261216"
   },
   "outpaths-aarch64-darwin.json": {
-   "narHash": "sha256-JIeD6GptRe25l6zJU2CwmGz4YI4b4gNGGebNqJQhRRw=",
-   "tag": "data-20261215"
+   "narHash": "sha256-kxILZTNzDmQSOqnjpz05DdUCDRPBhi4uVTPZEQkg4w0=",
+   "tag": "data-20261216"
   },
   "outpaths-aarch64-linux.json": {
-   "narHash": "sha256-xTbewPYxzJ5k47+MbJp2umEy7B65PKs9aolSP3H4o/k=",
-   "tag": "data-20261215"
+   "narHash": "sha256-l9O/rMeWNl54JzuoNhKSguaGFpnJcA9PnrFtR0BQGzI=",
+   "tag": "data-20261216"
   },
   "outpaths-x86_64-linux.json": {
-   "narHash": "sha256-mjA1PWeuQtrofYrkHfx1w/2rFvUJ9gNxJrieK6qgFCE=",
-   "tag": "data-20261215"
+   "narHash": "sha256-J2VZwGzRrH5H2CimObPJyL7Jir9UAGdCT+ijMUluLmI=",
+   "tag": "data-20261216"
   },
   "outs-aarch64-darwin.json": {
-   "narHash": "sha256-gOjNNfZP7R2fhwAktVY0ZBGeVlDY7Gi6VW9LgbPnP2o=",
-   "tag": "data-20261215"
+   "narHash": "sha256-udCBnfEOHY4CLO4gPs7UllI7+x7q75Boy3lM2pp6mSo=",
+   "tag": "data-20261216"
   },
   "outs-aarch64-linux.json": {
-   "narHash": "sha256-dzsKdu+x4pw6XVg+FSzX1HyZpMNEMNrTFB5NmB22O9o=",
-   "tag": "data-20261215"
+   "narHash": "sha256-ulef4MhAHsvGEnjUtUNX42sHxIEN2gAPNXDMhsLt5as=",
+   "tag": "data-20261216"
   },
   "outs-indexed.json.gz": {
-   "narHash": "sha256-HnSr7Gk+pjViD3GzvZL6mSQw+YqkSdqQrudqbeIpi5M=",
-   "tag": "data-20261215"
+   "narHash": "sha256-o0E8Pa9qNZfcf81UqXKno8muYLhnJRcalCgOqDOZCx0=",
+   "tag": "data-20261216"
   },
   "outs-x86_64-linux.json": {
-   "narHash": "sha256-z8LnrchNNF/Zx1HMc5MqCStFbBayoWcRQ11/lXG4DG8=",
-   "tag": "data-20261215"
+   "narHash": "sha256-CTjAVTRJqWgQ2baQIE9keHtFldRufpRhdLRAitJMM4k=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2012.json.gz": {
-   "narHash": "sha256-MEmFCNr4+RcebJTYidmVSBWvc4xgK/VASt9giNUjUhs=",
-   "tag": "data-20261215"
+   "narHash": "sha256-W0swfxX6+G2qpvR3UwX7kjvXNPDmSRrIXcLAS5vCqLQ=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2013.json.gz": {
-   "narHash": "sha256-3o/s5ZonaYh+wZw4Uj2p5OKAP9YvIw7R2yrDHd3wdcU=",
-   "tag": "data-20261215"
+   "narHash": "sha256-Uj7WypJ0SRnyIy8lvd99YdcbPOF6PVE7gaUwiIpdXhc=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2016.json.gz": {
-   "narHash": "sha256-ugniosvH7eSRyqw7B6+jjgQFdJMETZ7CDo9LgD6ccqA=",
-   "tag": "data-20261215"
+   "narHash": "sha256-vkyCmU0lJH9SiRjWU4L+jUaTahmQ9g9Dmy+rU/y2E6M=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2017.json.gz": {
-   "narHash": "sha256-THPIS2Um+VJbPRqIL+XcRvwptkundgYNO7uXQvPOWus=",
-   "tag": "data-20261215"
+   "narHash": "sha256-0cng0Q/idJKYiVqqVRDYQ0oTu4AqTQTW4JeYZVK2spI=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2018.json.gz": {
-   "narHash": "sha256-e0nKMLoQAKvL33YCNLkiSlH08DDGlkJdGRkDPpUFI7Q=",
-   "tag": "data-20261215"
+   "narHash": "sha256-kXTWb3X4a0uL+3cLsI+kwxVmzc2cLqzZKBYyLQVBNsk=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2019.json.gz": {
-   "narHash": "sha256-EJfqS67DZmzVku9eINIP/nk2EDZHHS8kjkSkNo9r+h8=",
-   "tag": "data-20261215"
+   "narHash": "sha256-DDH9PvfLmmVXStvoMuAvmc6chd1DHYWSG2wZgROhg3g=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2020.json.gz": {
-   "narHash": "sha256-RHsQcAcsj0YU9oWjQSiKozs6bkD7ULVKIBuEqU8snsg=",
-   "tag": "data-20261215"
+   "narHash": "sha256-Qd0CqEoH7D3U+cqUDaqCxeFMqx9LAMWH9jro3cXhtBk=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2021.json.gz": {
-   "narHash": "sha256-nnPTyFAIpx0rWwgs1qKmdcgCFvhMIB/QUFC7bQICi30=",
-   "tag": "data-20261215"
+   "narHash": "sha256-PECeW254LX3zSVbFGSz/v45FP0qZk19MkVrm750/uWM=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2022.json.gz": {
-   "narHash": "sha256-/PynxCTLg50TzhPXbaAtdK3wA4+BQvWLBiT+s0euspI=",
-   "tag": "data-20261215"
+   "narHash": "sha256-4Q5Bo4L5sp0R7K9959SH05Sjj8rKTKFrz077fhOPOvM=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2023.json.gz": {
-   "narHash": "sha256-G2XXdJ1olPUZOHTbY4tv0oH0OFHusmIvQY/6hQN/N9k=",
-   "tag": "data-20261215"
+   "narHash": "sha256-/CDFVcOHRiZ8yXkjoe80tGhLjS1PXqL1eFP2kcwU2Iw=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2024.json.gz": {
-   "narHash": "sha256-bZUrjyWiFc6LRnvMMW9VtRD4kdXyZ2uafmla1wsQmNQ=",
-   "tag": "data-20261215"
+   "narHash": "sha256-5jFgP70gPVb5PnnIgie6RlSU+ifUJcoi6mzgzUXWwCU=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2025.json.gz": {
-   "narHash": "sha256-bFYy1E27TBfO9HIhYKQpCE/MAKZaIvGPp+ycQOgkWpQ=",
-   "tag": "data-20261215"
+   "narHash": "sha256-xlAYIbFX+YPaRoq+ScNlC1+cyBEX7mOQPVdXewdxEG0=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-01.json.gz": {
-   "narHash": "sha256-ZChSVuAzed4A/LD5H7TeqDtjXV/NivW9Pm/FJu/wqls=",
-   "tag": "data-20261215"
+   "narHash": "sha256-FVjBicZBSIJQLhaqrNUtob1rBjhHKPtFF/dJ7d/brac=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-02.json.gz": {
-   "narHash": "sha256-M9FseuFkRsHZffTaMaifUc4P36no7w4fgFMfeJ+Li60=",
-   "tag": "data-20261215"
+   "narHash": "sha256-7BCcJuDNehaHkZoZKdWu3RiRo6RKJnNWKRZpSqF5BN4=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-03.json.gz": {
-   "narHash": "sha256-4jabyf8Y6LbXvJ4F+gv4p+f2T/ReeIYUS3wi3AIiZwE=",
-   "tag": "data-20261215"
+   "narHash": "sha256-vgE4B3BJz+AqewoWJVt5u/TihOOpRCcHN5nP2fBSChM=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-04.json.gz": {
-   "narHash": "sha256-xsktM70Ba32onta/7Ypq3xb4vFqrfEgcV1PYFdXLyAI=",
-   "tag": "data-20261215"
+   "narHash": "sha256-tmq/N6mfRy1WMN/TfAUqXGbPcFF2BhJnS4bfXNZCFQo=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-05.json.gz": {
-   "narHash": "sha256-cPOyfMS9EUGpM3lf2WqCLuRCfzGob49hydKwpHzEb6M=",
-   "tag": "data-20261215"
+   "narHash": "sha256-sySNUW1yFTsnEjRiniqemww/jZ4cPZXliRVe6QM0EFk=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-06.json.gz": {
-   "narHash": "sha256-CxMOu9SmhXddMdzOWFhNv3Zx5ZwagP2n9Z9lVoAPEQQ=",
-   "tag": "data-20261215"
+   "narHash": "sha256-s5s0Is+Ovxp60SJfvTWcIcLyjJ/wboe27KUxaOa/5S4=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-07.json.gz": {
-   "narHash": "sha256-N7KY/bE+81+gYZCBTXv6PTLqDOhE4BI8vANK+z+CdNQ=",
-   "tag": "data-20261215"
+   "narHash": "sha256-PFo3/7WjXCmBVgHRmmEn0f6GTrQ6ocBiXlHGbueo5X4=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-08.json.gz": {
-   "narHash": "sha256-ru4rSe1/fZPBQzXv0JOIuhTKRzHHG6aZiswXKtp2Mbw=",
-   "tag": "data-20261215"
+   "narHash": "sha256-LL1Ffo36X9H0hduvE9u7YZ76YfuGI6kWDI0nJ6KgzTw=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-09.json.gz": {
-   "narHash": "sha256-6tIi/eAkUBt/Thz+evziL//Taz3wWbyEeCetqYmMuDM=",
-   "tag": "data-20261215"
+   "narHash": "sha256-CTZMoXb3v9TquWb+NSjOkWoflMlLyFiEGkR4X/jdtAk=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-10.json.gz": {
-   "narHash": "sha256-D2jzTWKtwaqmaVY8MTkbksa58L/HJEsHZqaQ9b/DuTk=",
-   "tag": "data-20261215"
+   "narHash": "sha256-2n3vZNWJ3QECPm1RXYrk0WJMbglmI7RFwOMlO67lfmI=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-11.json.gz": {
-   "narHash": "sha256-ZUyFI71uwDAV2CA4cnTsWdzLNjTN74Rey4ZoujFbMs8=",
-   "tag": "data-20261215"
+   "narHash": "sha256-ATbFjye5788sH1gDh6fz/+Pq679+t5hJRx28nY1/daM=",
+   "tag": "data-20261216"
   },
   "refs-indexed-2026-12.json.gz": {
-   "narHash": "sha256-zt8Ilw50HJZTjmg8ZNUXgABavE9BQLF05jWrE7e9rr0=",
-   "tag": "data-20261215"
+   "narHash": "sha256-ALgZVUPZYC6Lr51hoVa5p89Z6VHxRRLvlaa8ABWZoCo=",
+   "tag": "data-20261216"
   },
   "tip-outpaths-aarch64-darwin.json": {
-   "narHash": "sha256-7uLrTfjW3/+2Nvq8rAeSA7/bb93gh69W/D8UeyQPB8c=",
-   "tag": "data-20261215"
+   "narHash": "sha256-rHRiHf3Kk1+IMOmPCfcLrMZPRb+69Hf8rKj3IOn3qAs=",
+   "tag": "data-20261216"
   },
   "tip-outpaths-aarch64-linux.json": {
-   "narHash": "sha256-VY0kBesObqWCZnLiKy3QosghYmHnK9hWcX0agGCpKeg=",
-   "tag": "data-20261215"
+   "narHash": "sha256-xjs69pw/tLXgGZqnyLKvKeXwm9dTuITMg5UrSVxYMgI=",
+   "tag": "data-20261216"
   },
   "tip-outpaths-x86_64-linux.json": {
-   "narHash": "sha256-TP826wAVPmvQDO+Ss7zorff1BUUA2tyCau8u4UcZ5mU=",
-   "tag": "data-20261215"
+   "narHash": "sha256-VPRSQg/fTQG82dcJBMyqaOcLWVZaYU7PYxeEo4cQSik=",
+   "tag": "data-20261216"
   }
  },
  "version": 1
