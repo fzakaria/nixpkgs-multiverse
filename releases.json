@@ -175,10 +175,10 @@
   "rev": "5d67bbb77f884d1241d78cc7037efa20762c5294"
  },
  "26.11": {
-  "build": 2798,
-  "date": "2026-12-16",
-  "name": "nixos-26.11.2798.c11a2397baf8",
-  "narHash": "sha256-sgUkOj9IvZd3pjXHWrzJ1Q83XkBg/cvjHifiuKSyLLo=",
-  "rev": "c11a2397baf84ceae79f44c86f57452c4320fde8"
+  "build": 2936,
+  "date": "2026-12-17",
+  "name": "nixos-26.11.2936.d33083e70a19",
+  "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
+  "rev": "d33083e70a19ddc785e800fe616d5458c4651efb"
  }
 }
