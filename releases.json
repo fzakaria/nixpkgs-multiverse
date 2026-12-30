@@ -168,17 +168,17 @@
   "rev": "b6018f87da91d19d0ab4cf979885689b469cdd41"
  },
  "26.05": {
-  "build": 16309,
-  "date": "2026-12-27",
-  "name": "nixos-26.05.16309.505a3d0ea1cf",
-  "narHash": "sha256-e0jogXX42wvpUDI79vi/0GgBs1K/xAJu6daHdp/55ac=",
-  "rev": "505a3d0ea1cff0c36bfe65abd7497257969d9071"
+  "build": 16325,
+  "date": "2026-12-29",
+  "name": "nixos-26.05.16325.404a3a3e461a",
+  "narHash": "sha256-XiRp5S4htb6nDSnyiYu9oKUSKM9ab2x7zB8jEEf5zdw=",
+  "rev": "404a3a3e461a61a380b1aea9655c4bf1012e4b01"
  },
  "26.11": {
-  "build": 3810,
-  "date": "2026-12-28",
-  "name": "nixos-26.11.3810.c0e0185d28c3",
-  "narHash": "sha256-QrYslaqZivGIsnmrhSal4Jb/S4zR0DQvNH4F2uDWxG0=",
-  "rev": "c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684"
+  "build": 3907,
+  "date": "2026-12-29",
+  "name": "nixos-26.11.3907.2b3e32f383b8",
+  "narHash": "sha256-AV/dLwfn0HGrHFC0+CuFF8jTvdygZOooMIMN8dcycwc=",
+  "rev": "2b3e32f383b898dd2d63f0133062d3f176925674"
  }
 }
